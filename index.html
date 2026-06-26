@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yashwanth Kumar H C — AI Project Portfolio</title>
+<style>
+  :root {
+    --bg1: #0B1929;
+    --bg2: #112240;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --text: #E6F1FF;
+    --muted: #8AA0BC;
+    --muted2: #5C7494;
+    --yellow: #FFC300;
+    --teal: #4ECDC4;
+    --purple: #B388FF;
+    --red: #FF6B6B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 28px 20px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .header { text-align: center; margin-bottom: 40px; }
+  .header-badge {
+    display: inline-block;
+    background: rgba(78,205,196,0.12);
+    border: 1px solid rgba(78,205,196,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+  }
+  .header h1 span { color: var(--teal); }
+  .header p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+  }
+  .header-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .header-link {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .header-link:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+
+  /* ── Project Cards ── */
+  .projects { display: flex; flex-direction: column; gap: 24px; }
+
+  .proj-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .proj-card:hover { border-color: rgba(255,255,255,0.15); }
+
+  .proj-header {
+    padding: 20px 24px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .proj-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .proj-meta { flex: 1; }
+  .proj-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+  }
+  .proj-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .proj-tech {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .proj-desc {
+    padding: 12px 24px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .proj-stats {
+    display: flex;
+    gap: 8px;
+    padding: 0 24px 14px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .proj-actions {
+    display: flex;
+    gap: 10px;
+    padding: 14px 24px 20px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: #0B1929;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+  /* Colors per project */
+  .p1 .proj-icon { background: rgba(255,195,0,0.15); }
+  .p1 .proj-tag { background: rgba(255,195,0,0.15); color: var(--yellow); }
+  .p1 .btn-primary { background: var(--yellow); }
+
+  .p2 .proj-icon { background: rgba(78,205,196,0.15); }
+  .p2 .proj-tag { background: rgba(78,205,196,0.15); color: var(--teal); }
+  .p2 .btn-primary { background: var(--teal); }
+
+  .p3 .proj-icon { background: rgba(179,136,255,0.15); }
+  .p3 .proj-tag { background: rgba(179,136,255,0.15); color: var(--purple); }
+  .p3 .btn-primary { background: var(--purple); }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+    color: var(--muted2);
+    line-height: 1.8;
+  }
+  .footer a { color: var(--teal); text-decoration: none; }
+
+  @media (max-width: 500px) {
+    .header h1 { font-size: 22px; }
+    .proj-header { flex-direction: column; gap: 10px; }
+    .proj-actions { flex-direction: column; }
+    .btn { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-badge">🎓 B.E. EEE · Sri Sairam College of Engineering</div>
+    <h1>Yashwanth Kumar <span>H C</span></h1>
+    <p>AI/ML engineer building production-grade projects in EV systems, biomedical AI, and predictive analytics. Click any demo below to try it live.</p>
+    <div class="header-links">
+      <a class="header-link" href="https://github.com/yashwanthg854-coder" target="_blank">⬡ GitHub Profile</a>
+      <a class="header-link" href="https://www.linkedin.com/in/yashwanth-gowda-3aabb8307" target="_blank">in LinkedIn</a>
+      <a class="header-link" href="mailto:yashwanthg854@gmail.com">✉ yashwanthg854@gmail.com</a>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="projects">
+
+    <!-- Project 1: EV Charging Forecaster -->
+    <div class="proj-card p1">
+      <div class="proj-header">
+        <div class="proj-icon">⚡</div>
+        <div class="proj-meta">
+          <div class="proj-tag">EV Systems · Time-Series ML</div>
+          <div class="proj-title">EV Charging Load Forecaster</div>
+          <div class="proj-tech">Python · XGBoost · Streamlit · OpenWeatherMap API</div>
+        </div>
+      </div>
+      <div class="proj-desc">
+        AI-powered demand forecasting system for EV charging stations. Predicts hourly energy load using historical data, weather conditions, and traffic patterns — achieving MAPE &lt; 8%. Features a real-time dashboard with 24-hour forecasts, peak load alerts, and smart charging window recommendations.
+      </div>
+      <div class="proj-stats">
+        <span class="stat-chip">📊 MAPE &lt; 8%</span>
+        <span class="stat-chip">⏱ 120 days · hourly data</span>
+        <span class="stat-chip">⚡ 25% peak reduction</span>
+        <span class="stat-chip">🌤 Weather API</span>
+      </div>
+      <div class="proj-actions">
+        <a class="btn btn-primary" href="https://yashwanthg854-coder.github.io/ev-charging-demo/" target="_blank">▶ Launch Live Demo</a>
+        <a class="btn btn-secondary" href="https://github.com/yashwanthg854-coder/ev-charging-forecaster" target="_blank">⬡ View on GitHub</a>
+      </div>
+    </div>
+
+    <!-- Project 2: Drug Interaction KG -->
+    <div class="proj-card p2">
+      <div class="proj-header">
+        <div class="proj-icon">💊</div>
+        <div class="proj-meta">
+          <div class="proj-tag">Biomedical AI · Knowledge Graphs · RAG</div>
+          <div class="proj-title">Drug-Food Interaction Knowledge Graph</div>
+          <div class="proj-tech">Python · NetworkX · Claude API · Streamlit</div>
+        </div>
+      </div>
+      <div class="proj-desc">
+        AI assistant that maps drug-drug and drug-food interactions as a knowledge graph, then uses Retrieval-Augmented Generation (RAG) with Claude API to answer natural-language safety questions. Features interactive graph visualization with severity-coded interaction cards.
+      </div>
+      <div class="proj-stats">
+        <span class="stat-chip">💊 15 drugs</span>
+        <span class="stat-chip">🍎 15 foods</span>
+        <span class="stat-chip">🔗 30 interactions</span>
+        <span class="stat-chip">🤖 Claude API RAG</span>
+      </div>
+      <div class="proj-actions">
+        <a class="btn btn-primary" href="https://yashwanthg854-coder.github.io/drug-interaction-demo/" target="_blank">▶ Launch Live Demo</a>
+        <a class="btn btn-secondary" href="https://github.com/yashwanthg854-coder/drug-interaction-kg" target="_blank">⬡ View on GitHub</a>
+      </div>
+    </div>
+
+    <!-- Project 3: Battery RUL Predictor -->
+    <div class="proj-card p3">
+      <div class="proj-header">
+        <div class="proj-icon">🔋</div>
+        <div class="proj-meta">
+          <div class="proj-tag">EV Battery · LSTM · Prognostics</div>
+          <div class="proj-title">Battery RUL Predictor</div>
+          <div class="proj-tech">Python · TensorFlow/Keras · LSTM · NASA Li-ion Dataset</div>
+        </div>
+      </div>
+      <div class="proj-desc">
+        LSTM-based deep learning model that predicts battery Remaining Useful Life (RUL) using NASA's Li-ion aging dataset. Identifies the exact cycle at which capacity drops below 80% — the industry-standard EV end-of-life threshold. Uses a stacked LSTM (64→32 units) with leakage-free train/test split by battery.
+      </div>
+      <div class="proj-stats">
+        <span class="stat-chip">🧠 LSTM 64→32 units</span>
+        <span class="stat-chip">📉 ~5-10 cycle MAE</span>
+        <span class="stat-chip">🔋 4 batteries · 168 cycles</span>
+        <span class="stat-chip">🚗 EV end-of-life prediction</span>
+      </div>
+      <div class="proj-actions">
+        <a class="btn btn-primary" href="https://yashwanthg854-coder.github.io/battery-rul-demo/" target="_blank">▶ Launch Live Demo</a>
+        <a class="btn btn-secondary" href="https://github.com/yashwanthg854-coder/battery-rul-lstm" target="_blank">⬡ View on GitHub</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Yashwanth Kumar H C · B.E. EEE · Sri Sairam College of Engineering, Bengaluru · 2023–2027</p>
+    <p style="margin-top:6px">
+      <a href="https://github.com/yashwanthg854-coder" target="_blank">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/yashwanth-gowda-3aabb8307" target="_blank">LinkedIn</a> ·
+      <a href="mailto:yashwanthg854@gmail.com">yashwanthg854@gmail.com</a>
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
